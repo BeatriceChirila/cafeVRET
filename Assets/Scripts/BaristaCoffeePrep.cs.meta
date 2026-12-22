@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: d1586d9037373904f900e676b2cae85c
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - baristaModel: {instanceID: 0}
+  - espressoMachine: {instanceID: 0}
+  - coffeeCup: {instanceID: 0}
+  - baristaAnimator: {instanceID: 0}
+  - espressoAudio: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
