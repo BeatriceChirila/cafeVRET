@@ -38,6 +38,9 @@ public class SessionCompleteUI : MonoBehaviour
     private int postSUDS = 5;
     private string cachedSubtitle = "";
 
+    private bool prevArduinoButton = false;
+    private float lastPotValue = -1f;
+
     void Awake()
     {
         if (panel != null) panel.SetActive(false);
@@ -93,6 +96,20 @@ public class SessionCompleteUI : MonoBehaviour
     {
         if (!isShowing) return;
 
+        bool arduinoBtnDown = false;
+        if (ArduinoInput.Instance != null && ArduinoInput.Instance.Connected)
+        {
+            float pot = ArduinoInput.Instance.PotNormalized;
+            if (Mathf.Abs(pot - lastPotValue) > 0.01f)
+            {
+                lastPotValue = pot;
+                if (sudsSlider != null)
+                    sudsSlider.value = ArduinoInput.Instance.SUDSValue;
+            }
+
+            arduinoBtnDown = ArduinoInput.Instance.ConsumeButtonPress();
+        }
+
         if (sudsSlider != null)
         {
             if (Input.GetKeyDown(KeyCode.LeftArrow)) sudsSlider.value = Mathf.Max(1, sudsSlider.value - 1);
@@ -101,17 +118,16 @@ public class SessionCompleteUI : MonoBehaviour
 
         if (isPreSession)
         {
-            if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter))
+            if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) || arduinoBtnDown)
                 ConfirmPreSession();
             return;
         }
 
-        if (Input.GetKeyDown(KeyCode.R)) RestartCurrentLevel();
+        if (Input.GetKeyDown(KeyCode.R) || arduinoBtnDown) RestartCurrentLevel();
         else if (Input.GetKeyDown(KeyCode.Alpha1)) SwitchToLevel(1);
         else if (Input.GetKeyDown(KeyCode.Alpha2)) SwitchToLevel(2);
         else if (Input.GetKeyDown(KeyCode.Alpha3)) SwitchToLevel(3);
     }
-
     public void ShowPreSession()
     {
         isShowing = true;
@@ -144,6 +160,8 @@ public class SessionCompleteUI : MonoBehaviour
         preSUDS = sudsSlider != null ? Mathf.RoundToInt(sudsSlider.value) : 5;
         int lvl = levelManager != null ? levelManager.currentLevel : 1;
         Debug.Log($"[VRET SUDS] Level {lvl} Pre-Session SUDS: {preSUDS}/10");
+
+        ArduinoInput.Instance?.Rumble(0.5f, 120f);
 
         isShowing = false;
         isPreSession = false;

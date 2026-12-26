@@ -172,4 +172,5 @@ public class SimpleHeadCollision : MonoBehaviour
         }
         return found;
     }
+
 }

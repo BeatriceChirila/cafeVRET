@@ -133,9 +133,11 @@ public class PaymentTerminal : MonoBehaviour
             creditCard.transform.rotation = cardTapPoint.rotation;
         }
 
-        // 2. Contactless double-beep + optional green screen flash
+        // 2. Contactless double-beep + haptic buzz + optional green screen flash
         if (beepClip != null)
             audioSource.PlayOneShot(beepClip, beepVolume);
+
+        ArduinoInput.Instance?.Rumble(0.8f, 250f);
 
         SetScreenColor(approvedColor, 2.8f);
         yield return new WaitForSeconds(tapHoldTime);

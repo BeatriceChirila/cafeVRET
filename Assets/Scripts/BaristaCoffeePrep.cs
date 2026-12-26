@@ -6,9 +6,9 @@ public class BaristaCoffeePrep : MonoBehaviour
 {
     public Transform espressoMachine;  // Drag your espresso machine from the Hierarchy
     public Animator baristaAnimator;   // Optional: Roth's Animator
-    public AudioSource espressoAudio;  // Optional: steam/pour sound effect
+    public AudioSource espressoAudio;  // Drag your espresso machine AudioSource here
 
-    public float prepDuration = 4f;
+    public float prepDuration = 6.5f;  // How long she stays turned back making coffee
     public float turnSpeed = 3f;
 
     private AvatarGaze avatarGaze;
@@ -54,6 +54,8 @@ public class BaristaCoffeePrep : MonoBehaviour
 
         yield return new WaitForSeconds(prepDuration);
 
+        if (espressoAudio != null)
+            espressoAudio.Stop();
         if (baristaAnimator != null)
             baristaAnimator.SetBool("MakingCoffee", false);
 
