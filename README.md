@@ -10,7 +10,7 @@ Works in VR headsets and on desktop (via XR Device Simulator + keyboard fallback
 - **Team ID:** `Team 08`
 - **Team Members:**
   - `Chirilă Beatrice` (`beatrice.chirila@stud.ubbcluj.ro`)
-  - `[Member 2 Name]` (`[email@stud.ubbcluj.ro]`)
+  - `Cioată Ariana` (`ariana.cioata@stud.ubbcluj.ro`)
   - `[Member 3 Name]` (`[email@stud.ubbcluj.ro]`)
 - **Submission Archive Name:** `teamXX--exposure-therapy-application--member-one--member-two--member-three.zip`
 
